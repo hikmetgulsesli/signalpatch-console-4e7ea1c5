@@ -1,0 +1,1154 @@
+[
+  {
+    "screenId": "f8c1363cb2a14a74a088f9b2adca7215",
+    "screenTitle": "Status Editor - SignalPatch Console",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 140
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 144
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 148
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 152
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 158
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 162
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 174
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "Cancel",
+        "line": 263
+      },
+      {
+        "type": "button",
+        "label": "Changes",
+        "line": 266
+      },
+      {
+        "type": "input",
+        "label": "Enter job title",
+        "inputType": "text",
+        "placeholder": "Enter job title",
+        "line": 199
+      },
+      {
+        "type": "input",
+        "label": "text",
+        "inputType": "text",
+        "line": 208
+      },
+      {
+        "type": "input",
+        "label": "textarea",
+        "inputType": "textarea",
+        "line": 215
+      },
+      {
+        "type": "input",
+        "label": "select",
+        "inputType": "select",
+        "line": 228
+      },
+      {
+        "type": "input",
+        "label": "number",
+        "inputType": "number",
+        "line": 249
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 253
+      },
+      {
+        "type": "form",
+        "label": "form",
+        "line": 187
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 140
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 144
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 148
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 152
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 158
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 162
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 174
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "Cancel",
+        "line": 263
+      },
+      {
+        "type": "button",
+        "label": "Changes",
+        "line": 266
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "Enter job title",
+        "inputType": "text",
+        "placeholder": "Enter job title",
+        "line": 199
+      },
+      {
+        "type": "input",
+        "label": "text",
+        "inputType": "text",
+        "line": 208
+      },
+      {
+        "type": "input",
+        "label": "textarea",
+        "inputType": "textarea",
+        "line": 215
+      },
+      {
+        "type": "input",
+        "label": "select",
+        "inputType": "select",
+        "line": 228
+      },
+      {
+        "type": "input",
+        "label": "number",
+        "inputType": "number",
+        "line": 249
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 253
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 17,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "f5727a68ebbd411cae6c98f457ff06d9",
+    "screenTitle": "Pipeline Board - SignalPatch Console",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 134
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 140
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 146
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 152
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 167
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 173
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 160
+      },
+      {
+        "type": "button",
+        "label": "menu",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "New Job",
+        "line": 213
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 230
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 279
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 317
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 355
+      },
+      {
+        "type": "input",
+        "label": "Search ID, Owner, Status...",
+        "inputType": "text",
+        "placeholder": "Search ID, Owner, Status...",
+        "line": 211
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 134
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 140
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 146
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 152
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 167
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 173
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 160
+      },
+      {
+        "type": "button",
+        "label": "menu",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "New Job",
+        "line": 213
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 230
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 279
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 317
+      },
+      {
+        "type": "button",
+        "label": "more_horiz",
+        "line": 355
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "Search ID, Owner, Status...",
+        "inputType": "text",
+        "placeholder": "Search ID, Owner, Status...",
+        "line": 211
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 14,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "29758731433145b4a6f01660a9d2a4fa",
+    "screenTitle": "Settings and Preferences - SignalPatch Console",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 248
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 254
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 260
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 266
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 275
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 281
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 243
+      },
+      {
+        "type": "button",
+        "label": "menu",
+        "line": 295
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 306
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 309
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 313
+      },
+      {
+        "type": "button",
+        "label": "Reset to Default",
+        "line": 327
+      },
+      {
+        "type": "button",
+        "label": "Save Preferences",
+        "line": 330
+      },
+      {
+        "type": "button",
+        "label": "edit",
+        "line": 356
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 357
+      },
+      {
+        "type": "button",
+        "label": "edit",
+        "line": 370
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 371
+      },
+      {
+        "type": "button",
+        "label": "New Filter",
+        "line": 374
+      },
+      {
+        "type": "input",
+        "label": "Search resources...",
+        "inputType": "text",
+        "placeholder": "Search resources...",
+        "line": 303
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 388
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 397
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 418
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 425
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 447
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 457
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 248
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 254
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 260
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 266
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 275
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 281
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 243
+      },
+      {
+        "type": "button",
+        "label": "menu",
+        "line": 295
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 306
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 309
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 313
+      },
+      {
+        "type": "button",
+        "label": "Reset to Default",
+        "line": 327
+      },
+      {
+        "type": "button",
+        "label": "Save Preferences",
+        "line": 330
+      },
+      {
+        "type": "button",
+        "label": "edit",
+        "line": 356
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 357
+      },
+      {
+        "type": "button",
+        "label": "edit",
+        "line": 370
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 371
+      },
+      {
+        "type": "button",
+        "label": "New Filter",
+        "line": 374
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "Search resources...",
+        "inputType": "text",
+        "placeholder": "Search resources...",
+        "line": 303
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 388
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 397
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 418
+      },
+      {
+        "type": "input",
+        "label": "radio",
+        "inputType": "radio",
+        "line": 425
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 447
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 457
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 25,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "2bc350cc7f3e4f1aaf70a47b96f075a4",
+    "screenTitle": "Status Operations - SignalPatch Console",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 146
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 150
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 154
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 158
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 164
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 168
+      },
+      {
+        "type": "link",
+        "label": "github.com/org/repo/pull/402",
+        "href": "#",
+        "line": 379
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 140
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 192
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 195
+      },
+      {
+        "type": "button",
+        "label": "Filter",
+        "line": 214
+      },
+      {
+        "type": "button",
+        "label": "Retry Load",
+        "line": 218
+      },
+      {
+        "type": "button",
+        "label": "close",
+        "line": 349
+      },
+      {
+        "type": "button",
+        "label": "Retry Step",
+        "line": 399
+      },
+      {
+        "type": "button",
+        "label": "View Logs",
+        "line": 402
+      },
+      {
+        "type": "input",
+        "label": "Search operations...",
+        "inputType": "text",
+        "placeholder": "Search operations...",
+        "line": 183
+      },
+      {
+        "type": "input",
+        "label": "Filter ID...",
+        "inputType": "text",
+        "placeholder": "Filter ID...",
+        "line": 275
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 293
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 303
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 313
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 323
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 333
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 146
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 150
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 154
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 158
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 164
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 168
+      },
+      {
+        "type": "link",
+        "label": "github.com/org/repo/pull/402",
+        "href": "#",
+        "line": 379
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 140
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 192
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 195
+      },
+      {
+        "type": "button",
+        "label": "Filter",
+        "line": 214
+      },
+      {
+        "type": "button",
+        "label": "Retry Load",
+        "line": 218
+      },
+      {
+        "type": "button",
+        "label": "close",
+        "line": 349
+      },
+      {
+        "type": "button",
+        "label": "Retry Step",
+        "line": 399
+      },
+      {
+        "type": "button",
+        "label": "View Logs",
+        "line": 402
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "Search operations...",
+        "inputType": "text",
+        "placeholder": "Search operations...",
+        "line": 183
+      },
+      {
+        "type": "input",
+        "label": "Filter ID...",
+        "inputType": "text",
+        "placeholder": "Filter ID...",
+        "line": 275
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 293
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 303
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 313
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 323
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 333
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 23,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "8e2474147093425ea4bde1f44960c714",
+    "screenTitle": "Empty and Error Recovery - SignalPatch Console",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 141
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 145
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 149
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 153
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 159
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 163
+      },
+      {
+        "type": "link",
+        "label": "Clear active filters to view cached data",
+        "href": "#",
+        "line": 250
+      },
+      {
+        "type": "button",
+        "label": "search",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 136
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 178
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "Retry Connection",
+        "line": 240
+      },
+      {
+        "type": "button",
+        "label": "Create New Record",
+        "line": 244
+      },
+      {
+        "type": "input",
+        "label": "Search resources...",
+        "inputType": "text",
+        "placeholder": "Search resources...",
+        "line": 175
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 141
+      },
+      {
+        "type": "link",
+        "label": "Jobs",
+        "href": "#",
+        "line": 145
+      },
+      {
+        "type": "link",
+        "label": "Workflows",
+        "href": "#",
+        "line": 149
+      },
+      {
+        "type": "link",
+        "label": "Supervision",
+        "href": "#",
+        "line": 153
+      },
+      {
+        "type": "link",
+        "label": "Help",
+        "href": "#",
+        "line": 159
+      },
+      {
+        "type": "link",
+        "label": "Logs",
+        "href": "#",
+        "line": 163
+      },
+      {
+        "type": "link",
+        "label": "Clear active filters to view cached data",
+        "href": "#",
+        "line": 250
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "search",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "Quick Recovery",
+        "line": 136
+      },
+      {
+        "type": "button",
+        "label": "notifications",
+        "line": 178
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Create",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "Retry Connection",
+        "line": 240
+      },
+      {
+        "type": "button",
+        "label": "Create New Record",
+        "line": 244
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "Search resources...",
+        "inputType": "text",
+        "placeholder": "Search resources...",
+        "line": 175
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 16,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
