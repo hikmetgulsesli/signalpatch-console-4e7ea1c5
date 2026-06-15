@@ -1,0 +1,522 @@
+[
+  {
+    "screenId": "f8c1363cb2a14a74a088f9b2adca7215",
+    "title": "Status Editor - SignalPatch Console",
+    "componentName": "StatusEditorSignalpatchConsole",
+    "file": "src/screens/StatusEditorSignalpatchConsole.tsx",
+    "buttons": 3,
+    "inputs": 4,
+    "links": 7,
+    "actions": [
+      {
+        "id": "quick-recovery-1",
+        "kind": "button",
+        "label": "Quick Recovery",
+        "index": 0
+      },
+      {
+        "id": "cancel-2",
+        "kind": "button",
+        "label": "Cancel",
+        "index": 1
+      },
+      {
+        "id": "save-changes-3",
+        "kind": "button",
+        "label": "Save Changes",
+        "index": 2
+      },
+      {
+        "id": "dashboard-1",
+        "kind": "link",
+        "label": "Dashboard",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "jobs-2",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "workflows-3",
+        "kind": "link",
+        "label": "Workflows",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "supervision-4",
+        "kind": "link",
+        "label": "Supervision",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "help-5",
+        "kind": "link",
+        "label": "Help",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "logs-6",
+        "kind": "link",
+        "label": "Logs",
+        "href": "#",
+        "index": 5
+      },
+      {
+        "id": "jobs-7",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 6
+      }
+    ]
+  },
+  {
+    "screenId": "f5727a68ebbd411cae6c98f457ff06d9",
+    "title": "Pipeline Board - SignalPatch Console",
+    "componentName": "PipelineBoardSignalpatchConsole",
+    "file": "src/screens/PipelineBoardSignalpatchConsole.tsx",
+    "buttons": 7,
+    "inputs": 1,
+    "links": 6,
+    "actions": [
+      {
+        "id": "quick-recovery-1",
+        "kind": "button",
+        "label": "Quick Recovery",
+        "index": 0
+      },
+      {
+        "id": "menu-2",
+        "kind": "button",
+        "label": "Menu",
+        "index": 1
+      },
+      {
+        "id": "new-job-3",
+        "kind": "button",
+        "label": "New Job",
+        "index": 2
+      },
+      {
+        "id": "more-horiz-4",
+        "kind": "button",
+        "label": "More Horiz",
+        "index": 3
+      },
+      {
+        "id": "more-horiz-5",
+        "kind": "button",
+        "label": "More Horiz",
+        "index": 4
+      },
+      {
+        "id": "more-horiz-6",
+        "kind": "button",
+        "label": "More Horiz",
+        "index": 5
+      },
+      {
+        "id": "more-horiz-7",
+        "kind": "button",
+        "label": "More Horiz",
+        "index": 6
+      },
+      {
+        "id": "dashboard-1",
+        "kind": "link",
+        "label": "Dashboard",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "jobs-2",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "workflows-3",
+        "kind": "link",
+        "label": "Workflows",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "supervision-4",
+        "kind": "link",
+        "label": "Supervision",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "help-5",
+        "kind": "link",
+        "label": "Help",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "logs-6",
+        "kind": "link",
+        "label": "Logs",
+        "href": "#",
+        "index": 5
+      }
+    ]
+  },
+  {
+    "screenId": "29758731433145b4a6f01660a9d2a4fa",
+    "title": "Settings and Preferences - SignalPatch Console",
+    "componentName": "SettingsAndPreferencesSignalpatchConsole",
+    "file": "src/screens/SettingsAndPreferencesSignalpatchConsole.tsx",
+    "buttons": 12,
+    "inputs": 7,
+    "links": 6,
+    "actions": [
+      {
+        "id": "quick-recovery-1",
+        "kind": "button",
+        "label": "Quick Recovery",
+        "index": 0
+      },
+      {
+        "id": "menu-2",
+        "kind": "button",
+        "label": "Menu",
+        "index": 1
+      },
+      {
+        "id": "notifications-3",
+        "kind": "button",
+        "label": "notifications",
+        "index": 2
+      },
+      {
+        "id": "settings-4",
+        "kind": "button",
+        "label": "settings",
+        "index": 3
+      },
+      {
+        "id": "create-5",
+        "kind": "button",
+        "label": "Create",
+        "index": 4
+      },
+      {
+        "id": "reset-to-default-6",
+        "kind": "button",
+        "label": "Reset to Default",
+        "index": 5
+      },
+      {
+        "id": "save-preferences-7",
+        "kind": "button",
+        "label": "Save Preferences",
+        "index": 6
+      },
+      {
+        "id": "edit-8",
+        "kind": "button",
+        "label": "Edit",
+        "index": 7
+      },
+      {
+        "id": "delete-9",
+        "kind": "button",
+        "label": "Delete",
+        "index": 8
+      },
+      {
+        "id": "edit-10",
+        "kind": "button",
+        "label": "Edit",
+        "index": 9
+      },
+      {
+        "id": "delete-11",
+        "kind": "button",
+        "label": "Delete",
+        "index": 10
+      },
+      {
+        "id": "add-new-filter-12",
+        "kind": "button",
+        "label": "Add New Filter",
+        "index": 11
+      },
+      {
+        "id": "dashboard-1",
+        "kind": "link",
+        "label": "Dashboard",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "jobs-2",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "workflows-3",
+        "kind": "link",
+        "label": "Workflows",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "supervision-4",
+        "kind": "link",
+        "label": "Supervision",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "help-5",
+        "kind": "link",
+        "label": "Help",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "logs-6",
+        "kind": "link",
+        "label": "Logs",
+        "href": "#",
+        "index": 5
+      }
+    ]
+  },
+  {
+    "screenId": "2bc350cc7f3e4f1aaf70a47b96f075a4",
+    "title": "Status Operations - SignalPatch Console",
+    "componentName": "StatusOperationsSignalpatchConsole",
+    "file": "src/screens/StatusOperationsSignalpatchConsole.tsx",
+    "buttons": 9,
+    "inputs": 7,
+    "links": 7,
+    "actions": [
+      {
+        "id": "quick-recovery-1",
+        "kind": "button",
+        "label": "Quick Recovery",
+        "index": 0
+      },
+      {
+        "id": "create-2",
+        "kind": "button",
+        "label": "Create",
+        "index": 1
+      },
+      {
+        "id": "notifications-3",
+        "kind": "button",
+        "label": "notifications",
+        "index": 2
+      },
+      {
+        "id": "settings-4",
+        "kind": "button",
+        "label": "settings",
+        "index": 3
+      },
+      {
+        "id": "filter-5",
+        "kind": "button",
+        "label": "Filter",
+        "index": 4
+      },
+      {
+        "id": "retry-load-6",
+        "kind": "button",
+        "label": "Retry Load",
+        "index": 5
+      },
+      {
+        "id": "close-7",
+        "kind": "button",
+        "label": "Close",
+        "index": 6
+      },
+      {
+        "id": "retry-step-8",
+        "kind": "button",
+        "label": "Retry Step",
+        "index": 7
+      },
+      {
+        "id": "view-logs-9",
+        "kind": "button",
+        "label": "View Logs",
+        "index": 8
+      },
+      {
+        "id": "dashboard-1",
+        "kind": "link",
+        "label": "Dashboard",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "jobs-2",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "workflows-3",
+        "kind": "link",
+        "label": "Workflows",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "supervision-4",
+        "kind": "link",
+        "label": "Supervision",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "help-5",
+        "kind": "link",
+        "label": "Help",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "logs-6",
+        "kind": "link",
+        "label": "Logs",
+        "href": "#",
+        "index": 5
+      },
+      {
+        "id": "github-com-org-repo-pull-402-7",
+        "kind": "link",
+        "label": "github.com/org/repo/pull/402",
+        "href": "#",
+        "index": 6
+      }
+    ]
+  },
+  {
+    "screenId": "8e2474147093425ea4bde1f44960c714",
+    "title": "Empty and Error Recovery - SignalPatch Console",
+    "componentName": "EmptyAndErrorRecoverySignalpatchConsole",
+    "file": "src/screens/EmptyAndErrorRecoverySignalpatchConsole.tsx",
+    "buttons": 8,
+    "inputs": 1,
+    "links": 7,
+    "actions": [
+      {
+        "id": "search-1",
+        "kind": "button",
+        "label": "Search",
+        "index": 0
+      },
+      {
+        "id": "create-2",
+        "kind": "button",
+        "label": "Create",
+        "index": 1
+      },
+      {
+        "id": "quick-recovery-3",
+        "kind": "button",
+        "label": "Quick Recovery",
+        "index": 2
+      },
+      {
+        "id": "notifications-4",
+        "kind": "button",
+        "label": "Notifications",
+        "index": 3
+      },
+      {
+        "id": "settings-5",
+        "kind": "button",
+        "label": "Settings",
+        "index": 4
+      },
+      {
+        "id": "create-6",
+        "kind": "button",
+        "label": "Create",
+        "index": 5
+      },
+      {
+        "id": "retry-connection-7",
+        "kind": "button",
+        "label": "Retry Connection",
+        "index": 6
+      },
+      {
+        "id": "create-new-record-8",
+        "kind": "button",
+        "label": "Create New Record",
+        "index": 7
+      },
+      {
+        "id": "dashboard-1",
+        "kind": "link",
+        "label": "Dashboard",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "jobs-2",
+        "kind": "link",
+        "label": "Jobs",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "workflows-3",
+        "kind": "link",
+        "label": "Workflows",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "supervision-4",
+        "kind": "link",
+        "label": "Supervision",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "help-5",
+        "kind": "link",
+        "label": "Help",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "logs-6",
+        "kind": "link",
+        "label": "Logs",
+        "href": "#",
+        "index": 5
+      },
+      {
+        "id": "clear-active-filters-to-view-cached-data-7",
+        "kind": "link",
+        "label": "Clear active filters to view cached data",
+        "href": "#",
+        "index": 6
+      }
+    ]
+  }
+]
