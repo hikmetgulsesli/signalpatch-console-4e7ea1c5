@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SignalPatch Console - Error Recovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "tertiary-fixed-dim": "#dec29a",
+                            "surface-container-highest": "#e4e2e4",
+                            "primary-fixed-dim": "#bec6e0",
+                            "on-tertiary-container": "#98805d",
+                            "background": "#fcf8fa",
+                            "surface-bright": "#fcf8fa",
+                            "on-secondary": "#ffffff",
+                            "inverse-on-surface": "#f3f0f2",
+                            "on-surface": "#1b1b1d",
+                            "primary-fixed": "#dae2fd",
+                            "inverse-primary": "#bec6e0",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "on-surface-variant": "#45464d",
+                            "secondary": "#0058be",
+                            "on-error-container": "#93000a",
+                            "error": "#ba1a1a",
+                            "surface-container-low": "#f6f3f5",
+                            "secondary-fixed-dim": "#adc6ff",
+                            "primary": "#000000",
+                            "on-tertiary-fixed": "#271901",
+                            "tertiary": "#000000",
+                            "on-primary-container": "#7c839b",
+                            "secondary-container": "#2170e4",
+                            "surface-dim": "#dcd9db",
+                            "primary-container": "#131b2e",
+                            "outline-variant": "#c6c6cd",
+                            "tertiary-container": "#271901",
+                            "tertiary-fixed": "#fcdeb5",
+                            "error-container": "#ffdad6",
+                            "on-secondary-fixed": "#001a42",
+                            "on-secondary-fixed-variant": "#004395",
+                            "on-background": "#1b1b1d",
+                            "inverse-surface": "#303032",
+                            "surface": "#fcf8fa",
+                            "outline": "#76777d",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "on-tertiary-fixed-variant": "#574425",
+                            "on-primary": "#ffffff",
+                            "surface-tint": "#565e74",
+                            "on-primary-fixed": "#131b2e",
+                            "surface-variant": "#e4e2e4",
+                            "surface-container-high": "#eae7e9",
+                            "on-secondary-container": "#fefcff",
+                            "surface-container": "#f0edef",
+                            "on-error": "#ffffff",
+                            "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "lg": "16px",
+                            "sm": "8px",
+                            "gutter": "12px",
+                            "md": "12px",
+                            "xs": "4px",
+                            "unit": "4px",
+                            "xl": "24px",
+                            "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                            "label-caps": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "data-mono": ["JetBrains Mono"],
+                            "headline-lg-mobile": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                            "data-mono": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen flex flex-col md:flex-row overflow-hidden font-body-md text-body-md">
+<!-- TopNavBar (Mobile Only) -->
+<header class="flex md:hidden justify-between items-center px-lg w-full sticky top-0 z-50 h-14 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SignalPatch Console</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-unit hover:bg-surface-container-low transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="bg-primary text-on-primary px-sm py-xs rounded hover:opacity-90 transition-opacity font-body-sm text-body-sm">
+                Create
+            </button>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-screen py-xl px-md fixed left-0 top-0 w-[240px] bg-surface-container-lowest border-r border-outline-variant z-40 transition-all duration-150 ease-in-out">
+<div class="mb-xl flex flex-col gap-xs px-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold">SP</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">Console</h1>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">v2.4.0-stable</span>
+</div>
+</div>
+</div>
+<button class="mb-lg bg-surface-container-high hover:bg-surface-variant text-on-surface w-full py-sm px-md rounded border border-outline-variant font-label-caps text-label-caps flex items-center justify-center gap-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">build</span>
+            Quick Recovery
+        </button>
+<div class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+                Jobs
+            </a>
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                Workflows
+            </a>
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+                Supervision
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-xs pt-lg border-t border-outline-variant">
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+                Help
+            </a>
+<a class="flex items-center gap-sm py-sm px-sm rounded hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+                Logs
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[240px] flex flex-col h-[calc(100vh-56px)] md:h-screen overflow-auto bg-surface-container-low p-md md:p-xl">
+<!-- Top App Bar (Desktop Context inside main area) -->
+<div class="hidden md:flex justify-between items-center mb-xl w-full h-14 border-b border-outline-variant pb-md">
+<div class="flex items-center gap-sm bg-surface rounded border border-outline-variant px-sm py-xs w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-full p-0 text-on-surface placeholder:text-on-surface-variant" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-unit text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-unit text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBYASPIhuFtlZzv5WzxFwWhWIw2EJwvi3rXqWgpM63OGRL-Cx07aTYWY6qmJOozk_VWirvs_cJzGWrNV26MBr2BbyxPWWL6__rWEt92vNiYfzHTgStlEPjJ3vAxk-w-8IBor8mcs3d6v80aQV9CQ_b3yVsuZX84DbykFtDPaM2-CWpJb1fWNEaVSb3IZaA-C0N3bHb8ttbIcIEFRzryAdP0Yho_aXDdZezYoCYzCmjR9uxcu6h37cSiqi37SgDfEmVkLfTCCR1NBMM"/>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm rounded hover:bg-surface-tint transition-colors font-body-sm text-body-sm ml-sm">
+                    Create
+                </button>
+</div>
+</div>
+<!-- Recovery State Canvas -->
+<div class="flex-1 flex items-center justify-center">
+<div class="bg-surface border border-error-container rounded-xl p-xl max-w-2xl w-full shadow-sm flex flex-col md:flex-row gap-xl items-start relative overflow-hidden">
+<!-- Decorative Error Accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-error"></div>
+<!-- Error Icon Container -->
+<div class="shrink-0 w-16 h-16 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">wifi_off</span>
+</div>
+<!-- Error Content -->
+<div class="flex-1 flex flex-col gap-md w-full">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-caps text-label-caps bg-error-container text-error px-sm py-unit rounded">CRITICAL FAILURE</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">ERR_CONN_TIMEOUT_0x8F</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:font-headline-lg text-on-surface mb-xs">Telemetry Connection Lost</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            The console has lost its secure websocket connection to the primary delivery pipeline. Live job statuses and workflow data cannot be retrieved. This may be due to a network interruption or a backend service deployment.
+                        </p>
+</div>
+<!-- Diagnostic Details -->
+<div class="bg-surface-container-low rounded p-md border border-outline-variant mt-sm">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-caps text-label-caps text-on-surface">Diagnostic Info</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">10:42:15 UTC</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm font-data-mono text-data-mono">
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Endpoint:</span>
+<span class="text-on-surface truncate">wss://api.signalpatch.io/v1/stream</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Last Ping:</span>
+<span class="text-on-surface">45 seconds ago</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Region:</span>
+<span class="text-on-surface">us-east-1a</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Retries:</span>
+<span class="text-on-surface">3/5</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-sm mt-lg pt-md border-t border-outline-variant">
+<button class="bg-primary text-on-primary px-lg py-sm rounded font-body-sm text-body-sm hover:bg-surface-tint transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                            Retry Connection
+                        </button>
+<button class="bg-surface text-on-surface border border-outline-variant px-lg py-sm rounded font-body-sm text-body-sm hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                            Create New Record
+                        </button>
+</div>
+<div class="mt-sm">
+<a class="text-secondary hover:text-secondary-container font-body-sm text-body-sm flex items-center gap-xs transition-colors w-fit" href="#">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+                            Clear active filters to view cached data
+                        </a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

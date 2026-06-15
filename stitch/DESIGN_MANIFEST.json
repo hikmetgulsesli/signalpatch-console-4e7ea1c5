@@ -1,0 +1,57 @@
+[
+  {
+    "screenId": "f8c1363cb2a14a74a088f9b2adca7215",
+    "title": "Status Editor - SignalPatch Console",
+    "htmlFile": "f8c1363cb2a14a74a088f9b2adca7215.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJiMDc5NTRmNzJiNzQzN2JhNGE4ZDdiOTczMmFmMGNmEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTI2MDU0MTQxNDczNjY5MTAwMA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalpatch-console-4e7ea1c5/stitch/f8c1363cb2a14a74a088f9b2adca7215.html",
+    "surfaceIds": [
+      "SURF_STATUS_EDITOR"
+    ]
+  },
+  {
+    "screenId": "f5727a68ebbd411cae6c98f457ff06d9",
+    "title": "Pipeline Board - SignalPatch Console",
+    "htmlFile": "f5727a68ebbd411cae6c98f457ff06d9.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2JjZTllMWZjNmFhMTQ1ZWI4MjNmMzBmNmMxOGUzZWE2EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTI2MDU0MTQxNDczNjY5MTAwMA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalpatch-console-4e7ea1c5/stitch/f5727a68ebbd411cae6c98f457ff06d9.html",
+    "surfaceIds": [
+      "SURF_PIPELINE_BOARD"
+    ]
+  },
+  {
+    "screenId": "29758731433145b4a6f01660a9d2a4fa",
+    "title": "Settings and Preferences - SignalPatch Console",
+    "htmlFile": "29758731433145b4a6f01660a9d2a4fa.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzBkMDFkNWE3NzFhOTQ4NzZhMGNhNzE1YjI5M2Y3MzQ0EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTI2MDU0MTQxNDczNjY5MTAwMA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalpatch-console-4e7ea1c5/stitch/29758731433145b4a6f01660a9d2a4fa.html",
+    "surfaceIds": [
+      "SURF_SETTINGS_AND_PREFERENCES"
+    ]
+  },
+  {
+    "screenId": "2bc350cc7f3e4f1aaf70a47b96f075a4",
+    "title": "Status Operations - SignalPatch Console",
+    "htmlFile": "2bc350cc7f3e4f1aaf70a47b96f075a4.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2Q3MGVkYzg4YmJmZjRjYzg4ZTI4YTUzMTc4N2ZjOWZiEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTI2MDU0MTQxNDczNjY5MTAwMA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalpatch-console-4e7ea1c5/stitch/2bc350cc7f3e4f1aaf70a47b96f075a4.html",
+    "surfaceIds": [
+      "SURF_STATUS_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "8e2474147093425ea4bde1f44960c714",
+    "title": "Empty and Error Recovery - SignalPatch Console",
+    "htmlFile": "8e2474147093425ea4bde1f44960c714.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzMzMzQ1NTgxZmUxYzQ5MDRhYzEyMzg2NjhhNjZjNTM5EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTI2MDU0MTQxNDczNjY5MTAwMA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalpatch-console-4e7ea1c5/stitch/8e2474147093425ea4bde1f44960c714.html",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  }
+]

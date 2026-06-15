@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Status Editor - SignalPatch Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#98805d",
+                        "background": "#fcf8fa",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-surface": "#1b1b1d",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#45464d",
+                        "secondary": "#0058be",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f5",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "tertiary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "secondary-container": "#2170e4",
+                        "surface-dim": "#dcd9db",
+                        "primary-container": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#271901",
+                        "tertiary-fixed": "#fcdeb5",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001a42",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-background": "#1b1b1d",
+                        "inverse-surface": "#303032",
+                        "surface": "#fcf8fa",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-variant": "#e4e2e4",
+                        "surface-container-high": "#eae7e9",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container": "#f0edef",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "xl": "24px",
+                        "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "data-mono": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 1px theme('colors.secondary');
+            border-color: theme('colors.secondary');
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Top Navigation (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-lg w-full sticky top-0 z-50 h-14 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">SignalPatch Console</span>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low rounded p-1 transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low rounded p-1 transition-colors">settings</span>
+</div>
+</header>
+<!-- Side Navigation (Web) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant py-xl px-md transition-all duration-150 ease-in-out z-40">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary">apps</span>
+<span class="font-headline-md text-headline-md font-black text-primary">Console</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant block mt-1">v2.4.0-stable</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-body-md text-body-md py-2 rounded mb-6 hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            Quick Recovery
+        </button>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-primary border-l-2 border-secondary font-bold bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-caps text-label-caps">Jobs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-caps text-label-caps">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-caps text-label-caps">Supervision</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-caps text-label-caps">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-caps text-label-caps">Logs</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-[240px] h-full overflow-y-auto bg-background">
+<!-- Header / Context -->
+<div class="px-xl py-lg border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30 flex justify-between items-center">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-1">
+<a class="hover:text-primary transition-colors" href="#">Jobs</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>Edit Status</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Status Editor</h1>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Unsaved changes</span>
+</div>
+</div>
+<!-- Form Container -->
+<div class="p-xl max-w-4xl mx-auto w-full">
+<form class="space-y-6">
+<!-- Bento Grid Layout for Form -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Main Form Area (Spans 2 cols on Desktop) -->
+<div class="md:col-span-2 space-y-6">
+<!-- Core Details Card -->
+<div class="bg-surface-container-lowest border border-[#E2E8F0] rounded p-6 shadow-sm">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 border-b border-outline-variant pb-2">Core Details</h2>
+<div class="space-y-4">
+<!-- Job Title -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1" for="jobTitle">Job Title <span class="text-error">*</span></label>
+<input class="form-input w-full bg-surface border border-outline-variant rounded px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary transition-colors" id="jobTitle" placeholder="Enter job title" type="text" value="PR-4092 Sync Validation"/>
+</div>
+<!-- PR Link -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1" for="prLink">PR Link</label>
+<div class="flex">
+<span class="inline-flex items-center px-3 rounded-l border border-r-0 border-outline-variant bg-surface-container-low text-on-surface-variant font-data-mono text-data-mono">
+                                            https://
+                                        </span>
+<input class="form-input flex-1 bg-surface border border-outline-variant rounded-r px-3 py-2 font-data-mono text-data-mono text-on-surface focus:border-secondary transition-colors" id="prLink" type="text" value="github.com/org/repo/pull/4092"/>
+</div>
+<p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Associated pull request URL for context tracking.</p>
+</div>
+<!-- Supervisor Notes -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1" for="supervisorNotes">Supervisor Notes</label>
+<textarea class="form-input w-full bg-surface border border-outline-variant rounded px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary transition-colors resize-y" id="supervisorNotes" rows="4">Validation failed due to timeout in the auth-service integration tests. Needs manual review before retry.</textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Config Area -->
+<div class="space-y-6">
+<!-- State Management Card -->
+<div class="bg-surface-container-lowest border border-[#E2E8F0] rounded p-6 shadow-sm border-l-2 border-l-error">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 border-b border-outline-variant pb-2">State Management</h2>
+<!-- Status Selector -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1" for="statusSelect">Current Status <span class="text-error">*</span></label>
+<select class="form-input w-full bg-surface border border-error rounded px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary transition-colors appearance-none" id="statusSelect">
+<option value="draft">Draft</option>
+<option value="pending">Pending</option>
+<option value="active">Active</option>
+<option selected="" value="failed">Failed</option>
+</select>
+<div class="mt-1 flex items-start gap-1 text-error">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span class="font-body-sm text-body-sm">Status set to failed on last execution.</span>
+</div>
+</div>
+</div>
+<!-- Retry Configuration Card -->
+<div class="bg-surface-container-lowest border border-[#E2E8F0] rounded p-6 shadow-sm">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 border-b border-outline-variant pb-2 flex items-center justify-between">
+                                Retry Config
+                                <span class="material-symbols-outlined text-on-surface-variant text-[18px]">settings_backup_restore</span>
+</h2>
+<div class="space-y-4">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1" for="maxRetries">Max Retries</label>
+<input class="form-input w-full bg-surface border border-outline-variant rounded px-3 py-2 font-data-mono text-data-mono text-on-surface focus:border-secondary transition-colors" id="maxRetries" max="10" min="0" type="number" value="3"/>
+</div>
+<div>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Exponential Backoff</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Actions Sticky Footer -->
+<div class="mt-8 flex justify-end gap-3 pt-4 border-t border-outline-variant bg-background sticky bottom-0 pb-xl">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                        Cancel
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded font-body-md text-body-md hover:opacity-90 transition-opacity flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Save Changes
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<script>
+        // Simple script to demonstrate unsaved changes interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            const unsavedIndicator = document.querySelector('.bg-surface-container-low.border');
+            
+            // Initially visible as requested by prompt "Include an 'Unsaved changes' indicator"
+            
+            inputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    unsavedIndicator.classList.remove('opacity-50');
+                    unsavedIndicator.classList.add('opacity-100');
+                    unsavedIndicator.querySelector('.bg-error').classList.add('animate-pulse');
+                });
+            });
+        });
+    </script>
+</body></html>

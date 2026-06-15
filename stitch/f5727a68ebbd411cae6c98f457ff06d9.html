@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pipeline Board - SignalPatch Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#98805d",
+                        "background": "#fcf8fa",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-surface": "#1b1b1d",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#45464d",
+                        "secondary": "#0058be",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f5",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "tertiary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "secondary-container": "#2170e4",
+                        "surface-dim": "#dcd9db",
+                        "primary-container": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#271901",
+                        "tertiary-fixed": "#fcdeb5",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001a42",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-background": "#1b1b1d",
+                        "inverse-surface": "#303032",
+                        "surface": "#fcf8fa",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-variant": "#e4e2e4",
+                        "surface-container-high": "#eae7e9",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container": "#f0edef",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "xl": "24px",
+                        "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "data-mono": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .kanban-column {
+            min-height: calc(100vh - 180px);
+        }
+        /* Hide scrollbar for kanban board horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant z-40 py-xl px-md transition-all duration-150 ease-in-out">
+<div class="flex flex-col gap-xl h-full">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="cable">cable</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">Console</h1>
+<p class="font-data-mono text-data-mono text-on-surface-variant">v2.4.0-stable</p>
+</div>
+</div>
+<!-- Primary Nav -->
+<ul class="flex flex-col gap-xs flex-grow">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary border-l-2 border-secondary font-bold bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-caps text-label-caps">Jobs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-caps text-label-caps">Workflows</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-label-caps text-label-caps">Supervision</span>
+</a>
+</li>
+</ul>
+<!-- CTA & Footer -->
+<div class="flex flex-col gap-md">
+<button class="w-full bg-surface-container border border-outline-variant text-on-surface font-label-caps text-label-caps py-sm px-md rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="bolt">bolt</span>
+                    Quick Recovery
+                </button>
+<div class="h-[1px] bg-outline-variant w-full my-sm"></div>
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help_outline">help_outline</span>
+<span class="font-label-caps text-label-caps">Help</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps">Logs</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-[240px] h-screen bg-background overflow-hidden relative">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-lg w-full h-14 bg-surface border-b border-outline-variant sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SignalPatch Console</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpyRsZsfvfwuChkzMRSDmBE1Vd8BjwwyXB5Lq6ptvtL3184-AqEWetb-nWqv0RWH-he0-mTLUoqfO-OI9fJrfkc4_oGWmBB_8lhh1RFdrqmK9hI1xdAIfndbpWYlYTeREq378LBATm4uUNTeNTeYhfyL7_eZuNAvqdVeXrVb91_rm_zoxBWE5RBXtF8xgeV9wsIiwfJPQxPzDjNBR05aiPaTSisk03OZNZn5agzjuHLbW4dguhD-c9OYO6sFO7XbmQ5YtalyxpG43K"/>
+</div>
+</div>
+</header>
+<!-- Board Header / Toolbar -->
+<div class="flex-none px-xl py-lg border-b border-outline-variant bg-surface flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-sm">
+                    Pipeline Board
+                    <span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps border border-outline-variant">SURF_PIPELINE</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage active delivery pipelines and blockages.</p>
+</div>
+<div class="flex items-center gap-sm w-full sm:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant h-8" placeholder="Search ID, Owner, Status..." type="text"/>
+</div>
+<button class="h-8 px-md bg-primary text-on-primary font-label-caps text-label-caps rounded flex items-center gap-xs hover:bg-on-surface transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                    New Job
+                </button>
+</div>
+</div>
+<!-- Kanban Board Area -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden no-scrollbar bg-surface-container-low p-md sm:p-xl">
+<div class="flex gap-lg h-full pb-xl">
+<!-- Backlog Column -->
+<div class="flex flex-col w-[320px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg flex-1">
+<div class="p-sm border-b border-outline-variant bg-surface flex justify-between items-center rounded-t-lg">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface">Backlog</h3>
+<span class="bg-surface-container text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-data-mono">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="p-sm flex flex-col gap-sm overflow-y-auto kanban-column">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant rounded p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:border-outline cursor-grab active:cursor-grabbing group relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-outline rounded-l"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">JOB-8921</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant">Triage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-3 line-clamp-2">Update dependencies for core-auth service to address CVE-2023-X.</p>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-data-mono text-[10px]">2d ago</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-[10px] font-bold text-on-surface-variant" title="Unassigned">
+                                    --
+                                </div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant rounded p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:border-outline cursor-grab active:cursor-grabbing group relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-outline rounded-l"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">JOB-8933</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant">Feature</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-3 line-clamp-2">Implement rate limiting on public API endpoints.</p>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-data-mono text-[10px]">4h ago</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container border border-outline-variant flex items-center justify-center text-[10px] font-bold text-on-secondary-container" title="Sarah Jenkins">
+                                    SJ
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Processing Column -->
+<div class="flex flex-col w-[320px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg flex-1">
+<div class="p-sm border-b border-outline-variant bg-surface flex justify-between items-center rounded-t-lg">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface">Processing</h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-1.5 py-0.5 rounded text-[10px] font-data-mono">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="p-sm flex flex-col gap-sm overflow-y-auto kanban-column bg-surface-container-low/30">
+<!-- Card 3 (Active) -->
+<div class="bg-surface border border-secondary rounded p-md shadow-[0_4px_8px_rgba(0,0,0,0.05)] cursor-grab active:cursor-grabbing group relative">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-secondary rounded-l"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-secondary">JOB-8940</span>
+<span class="flex items-center gap-1 font-label-caps text-[10px] px-1.5 py-0.5 bg-secondary-fixed-dim/20 text-secondary border border-secondary/30 rounded">
+<span class="material-symbols-outlined text-[12px] animate-spin" data-icon="sync">sync</span>
+                                    Running
+                                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-3 line-clamp-2">Database migration: user_preferences table sharding.</p>
+<!-- Progress Bar Mini -->
+<div class="w-full bg-surface-container-high h-1 rounded-full mb-3 overflow-hidden">
+<div class="bg-secondary h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-data-mono text-[10px]">15m ago</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-tertiary-container border border-outline-variant flex items-center justify-center text-[10px] font-bold text-on-tertiary-container" title="Mike Chen">
+                                    MC
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- PR Review Column -->
+<div class="flex flex-col w-[320px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg flex-1">
+<div class="p-sm border-b border-outline-variant bg-surface flex justify-between items-center rounded-t-lg">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface">PR Review</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1.5 py-0.5 rounded text-[10px] font-data-mono">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="p-sm flex flex-col gap-sm overflow-y-auto kanban-column">
+<!-- Card 4 (Blocked/Action Required) -->
+<div class="bg-surface border border-outline-variant rounded p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:border-outline cursor-grab active:cursor-grabbing group relative">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-tertiary-fixed-dim rounded-l"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">JOB-8915</span>
+<span class="flex items-center gap-1 font-label-caps text-[10px] px-1.5 py-0.5 bg-error-container/50 text-on-error-container border border-error-container rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="warning">warning</span>
+                                    Changes Req
+                                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-3 line-clamp-2">Fix: Race condition in payment webhook processor.</p>
+<div class="mb-3 px-xs py-1 bg-surface-container-low rounded border border-outline-variant border-dashed flex items-start gap-1">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant mt-0.5" data-icon="comment">comment</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Needs unit tests for edge case scenario.</span>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex items-center gap-1 text-on-error-container font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-data-mono text-[10px]">Stale: 3d</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center text-[10px] font-bold text-on-primary-container" title="Alex Rodriguez">
+                                    AR
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pass/Fail Gate Column -->
+<div class="flex flex-col w-[320px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg flex-1">
+<div class="p-sm border-b border-outline-variant bg-surface flex justify-between items-center rounded-t-lg">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface">Gate</h3>
+<span class="bg-surface-container text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-data-mono">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="p-sm flex flex-col gap-sm overflow-y-auto kanban-column">
+<!-- Card 5 (Passed) -->
+<div class="bg-surface border border-outline-variant rounded p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:border-outline cursor-grab active:cursor-grabbing group relative opacity-70 hover:opacity-100 transition-opacity">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-outline-variant rounded-l"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant line-through">JOB-8910</span>
+<span class="flex items-center gap-1 font-label-caps text-[10px] px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span>
+                                    Passed
+                                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3 line-clamp-2">Refactor navigation layout component logic.</p>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-data-mono text-[10px]">Closed</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container border border-outline-variant flex items-center justify-center text-[10px] font-bold text-on-secondary-container" title="Sarah Jenkins">
+                                    SJ
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,47 @@
+[
+  {
+    "screenId": "f8c1363cb2a14a74a088f9b2adca7215",
+    "name": "Status Editor - SignalPatch Console",
+    "type": "form",
+    "description": "Status Editor - SignalPatch Console screen",
+    "surfaceIds": [
+      "SURF_STATUS_EDITOR"
+    ]
+  },
+  {
+    "screenId": "f5727a68ebbd411cae6c98f457ff06d9",
+    "name": "Pipeline Board - SignalPatch Console",
+    "type": "app-screen",
+    "description": "Pipeline Board - SignalPatch Console screen",
+    "surfaceIds": [
+      "SURF_PIPELINE_BOARD"
+    ]
+  },
+  {
+    "screenId": "29758731433145b4a6f01660a9d2a4fa",
+    "name": "Settings and Preferences - SignalPatch Console",
+    "type": "settings",
+    "description": "Settings and Preferences - SignalPatch Console screen",
+    "surfaceIds": [
+      "SURF_SETTINGS_AND_PREFERENCES"
+    ]
+  },
+  {
+    "screenId": "2bc350cc7f3e4f1aaf70a47b96f075a4",
+    "name": "Status Operations - SignalPatch Console",
+    "type": "app-screen",
+    "description": "Status Operations - SignalPatch Console screen",
+    "surfaceIds": [
+      "SURF_STATUS_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "8e2474147093425ea4bde1f44960c714",
+    "name": "Empty and Error Recovery - SignalPatch Console",
+    "type": "error",
+    "description": "Empty and Error Recovery - SignalPatch Console screen",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  }
+]
